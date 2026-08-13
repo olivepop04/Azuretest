@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 이미지 분류기</title>
+    <!-- 1. CSS 파일 연결하기: 디자인(옷)을 담당하는 파일을 불러옵니다 -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>AI 이미지 분류기</h2>
+        <div class="row">
+            <!-- 왼쪽: 이미지 입력 영역 -->
+            <div class="column">
+                <!-- 클릭하면 숨겨진 파일 선택창(fileInput)이 열리도록 onclick 속성 사용 -->
+                <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+                    <span id="uploadText" class="upload-text">이미지 업로드 (클릭)</span>
+                    <!-- 실제 파일 선택 창(화면에서는 숨김 처리) -->
+                    <input type="file" id="fileInput" accept="image/jpeg, image/png" style="display: none;">
+                    <img id="preview" alt="미리보기">
+                </div>
+                <button id="analyzeBtn" class="btn-primary" disabled>AI 모델 로딩 중...</button>
+            </div>
+            
+            <!-- 오른쪽: 분석 결과 출력 영역 -->
+            <div class="column">
+                <div class="output-box">
+                    <div class="output-title">Top 5 클래스 확률</div>
+                    <!-- 자바스크립트가 확률 그래프를 그려넣을 빈 공간 -->
+                    <div id="bars">이미지를 분석하면 결과가 표시됩니다.</div>
+                    <!-- 자바스크립트가 AI의 최종 설명을 적어넣을 빈 공간 -->
+                    <div id="description" class="desc-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. JS 파일 연결하기: 동적인 기능(뇌)을 담당하는 파일을 불러옵니다 (모듈 방식 사용) -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
